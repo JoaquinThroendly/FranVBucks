@@ -34,6 +34,7 @@
             text-align: center;
             box-shadow: 0 0 20px #00ffff;
             border-bottom: 2px solid #00ffff;
+            position: relative;
         }
         header img {
             width: clamp(80px, 15vw, 120px);
@@ -48,6 +49,66 @@
             font-size: clamp(1.3em, 4vw, 2em);
             text-align: center;
         }
+        
+        /* Selector de idiomas mejorado */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .language-toggle {
+            background: linear-gradient(135deg, #00ccff, #0099cc);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #00ffff;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+        .language-toggle:hover {
+            background: linear-gradient(135deg, #0099cc, #00ccff);
+            box-shadow: 0 0 25px #00ffff, 0 0 35px #00ffff;
+            transform: scale(1.1);
+        }
+        .language-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background: linear-gradient(135deg, #333, #222);
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+            border: 2px solid #00ffff;
+            padding: 0.5em;
+            display: none;
+            min-width: 150px;
+        }
+        .language-dropdown.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .language-option {
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 0.8em 1em;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+        }
+        .language-option:hover {
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 10px #00ffff;
+        }
+        
         nav {
             background: linear-gradient(135deg, #444, #222);
             padding: 0.8em;
@@ -135,7 +196,7 @@
             text-shadow: 0 0 15px #00ccff;
         }
         
-        /* NUEVO: Ventana expandible de productos */
+        /* Ventana expandible de productos */
         .products-expandable {
             text-align: center;
             margin: 1.5em 0;
@@ -235,12 +296,13 @@
             font-size: 0.9em;
         }
         
-        /* Grid de productos (mantenido para cuando se selecciona una categoría) */
+        /* CORREGIDO: Grid de productos mejorado para móviles */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 1.2em;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1em;
             justify-items: center;
+            padding: 0.5em;
         }
         .product {
             background: linear-gradient(135deg, #000, #111);
@@ -254,8 +316,9 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            max-width: 180px;
+            max-width: 160px;
             box-sizing: border-box;
+            min-height: 280px;
         }
         .product:hover {
             transform: translateY(-3px) scale(1.03);
@@ -275,20 +338,28 @@
             object-fit: cover;
             display: block;
         }
+        
+        /* CORREGIDO: Textos responsivos para móviles */
         .product h3 {
-            font-size: clamp(0.85em, 2.5vw, 1em);
+            font-size: clamp(0.75em, 3vw, 0.9em);
             margin: 0.3em 0;
-            min-height: 2.2em;
+            min-height: 2.8em;
             display: flex;
             align-items: center;
             justify-content: center;
-            line-height: 1.2;
+            line-height: 1.3;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            padding: 0 0.2em;
         }
         .price {
-            font-size: clamp(0.75em, 2.2vw, 0.85em);
+            font-size: clamp(0.65em, 2.5vw, 0.75em);
             margin: 0.3em 0;
             text-shadow: 0 0 5px #00ccff;
             line-height: 1.2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
         .currency-selector {
             margin: 1.5em 0;
@@ -307,16 +378,20 @@
             background: linear-gradient(135deg, #25D366, #128C7E);
             color: #fff;
             border: none;
-            padding: 0.5em 1em;
+            padding: 0.6em 0.8em;
             border-radius: 4px;
             cursor: pointer;
             box-shadow: 0 0 10px #00ffff;
             transition: all 0.3s;
             text-shadow: 0 0 5px #ffffff;
-            font-size: clamp(0.75em, 2.2vw, 0.85em);
+            font-size: clamp(0.65em, 2.5vw, 0.75em);
             margin-top: auto;
             width: 100%;
             box-sizing: border-box;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         button:hover {
             background: linear-gradient(135deg, #128C7E, #25D366);
@@ -348,14 +423,6 @@
         .visit-counter {
             margin: 1.5em 0;
             text-shadow: 0 0 5px #ffff00;
-        }
-        @keyframes glow {
-            from {
-                box-shadow: 0 0 15px #ff00ff;
-            }
-            to {
-                box-shadow: 0 0 25px #ff00ff, 0 0 35px #ff00ff;
-            }
         }
 
         /* Sección de comentarios más compacta */
@@ -418,7 +485,7 @@
             color: #ffd700;
         }
 
-        /* Media Queries para mejor responsividad */
+        /* Media Queries mejoradas para móviles */
         @media (max-width: 768px) {
             nav {
                 flex-direction: column;
@@ -430,10 +497,13 @@
                 align-items: center;
             }
             .products-grid {
-                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                gap: 0.8em;
             }
             .product {
-                max-width: 160px;
+                max-width: 140px;
+                min-height: 260px;
+                padding: 0.6em;
             }
             .categories-grid {
                 grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -442,6 +512,29 @@
                 width: 60px;
                 height: 60px;
             }
+            .language-selector {
+                top: 10px;
+                right: 10px;
+            }
+            .language-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+            
+            /* Textos más pequeños en móviles */
+            .product h3 {
+                font-size: clamp(0.7em, 2.8vw, 0.8em);
+                min-height: 3em;
+            }
+            .price {
+                font-size: clamp(0.6em, 2.2vw, 0.7em);
+            }
+            button {
+                font-size: clamp(0.6em, 2.2vw, 0.7em);
+                padding: 0.5em 0.6em;
+                min-height: 32px;
+            }
         }
         @media (max-width: 480px) {
             .section {
@@ -449,13 +542,37 @@
                 margin: 1em auto;
             }
             .products-grid, .comments-grid {
-                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
             }
             .product {
-                max-width: 140px;
+                max-width: 120px;
+                min-height: 240px;
+                padding: 0.5em;
             }
             .categories-grid {
                 grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+            
+            /* Ajustes extremos para pantallas muy pequeñas */
+            .product h3 {
+                font-size: 0.65em;
+                min-height: 3.2em;
+            }
+            .price {
+                font-size: 0.6em;
+            }
+            button {
+                font-size: 0.6em;
+                min-height: 30px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .product {
+                max-width: 100%;
             }
         }
         
@@ -468,7 +585,7 @@
         }
         .multi-price .price {
             margin: 0;
-            font-size: clamp(0.7em, 2vw, 0.8em);
+            font-size: clamp(0.6em, 2vw, 0.7em);
         }
         
         /* Asegurar que no haya superposición */
@@ -477,10 +594,38 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 0.3em;
+        }
+        
+        /* Textos abreviados para móviles */
+        .mobile-short {
+            display: none;
+        }
+        
+        @media (max-width: 480px) {
+            .desktop-full {
+                display: none;
+            }
+            .mobile-short {
+                display: block;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Selector de idiomas en esquina superior derecha -->
+    <div class="language-selector">
+        <button class="language-toggle" onclick="toggleLanguageDropdown()">🌐</button>
+        <div class="language-dropdown" id="languageDropdown">
+            <button class="language-option" onclick="changeLanguage('en')">English</button>
+            <button class="language-option" onclick="changeLanguage('es')">Español</button>
+            <button class="language-option" onclick="changeLanguage('fr')">Français</button>
+            <button class="language-option" onclick="changeLanguage('de')">Deutsch</button>
+            <button class="language-option" onclick="changeLanguage('it')">Italiano</button>
+            <button class="language-option" onclick="changeLanguage('pt')">Português</button>
+        </div>
+    </div>
+
     <header>
         <img src="img/logo/logo.png" alt="Store Logo">
         <h1>Fran V-Bucks</h1>
@@ -492,14 +637,8 @@
         <a href="#" onclick="showSection('contact')">Contact</a>
     </nav>
 
-    <!-- Google Translate Widget -->
-    <div id="google_translate_element" style="text-align: center; margin: 10px;"></div>
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
-        }
-    </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <!-- Google Translate Widget (oculto pero funcional) -->
+    <div id="google_translate_element" style="display: none;"></div>
 
     <div class="currency-selector">
         <label for="currency">Select Currency:</label>
@@ -576,7 +715,7 @@
     <section id="products" class="section hidden">
         <h2>Products</h2>
         
-        <!-- NUEVO: Ventana expandible de productos -->
+        <!-- Ventana expandible de productos -->
         <div class="products-expandable">
             <button class="expand-btn" onclick="toggleProductsWindow()">
                 🎮 Browse All Products 🎮
@@ -627,7 +766,7 @@
         <div id="product-page-1" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew">
+                    <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew">
                 </div>
                 <div class="product-content">
                     <h3>Fortnite Crew</h3>
@@ -645,11 +784,14 @@
         <div id="product-page-2" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics via Gift">
+                    <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics via Gift">
                 </div>
                 <div class="product-content">
                     <h3>Cosmetics via Gift</h3>
-                    <p class="price" data-price="0.70">from 100 V-Bucks: $0.70 USD</p>
+                    <p class="price" data-price="0.70">
+                        <span class="desktop-full">from 100 V-Bucks: $0.70 USD</span>
+                        <span class="mobile-short">100 V-Bucks: $0.70</span>
+                    </p>
                     <button onclick="contactWhatsApp('Cosmetics via Gift')">Contact via WhatsApp</button>
                 </div>
             </div>
@@ -658,7 +800,7 @@
         <div id="product-page-3" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass Ultimate">
+                    <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass Ultimate">
                 </div>
                 <div class="product-content">
                     <h3>Game Pass Ultimate</h3>
@@ -724,7 +866,7 @@
         <div id="product-page-5" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks">
+                    <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks">
                 </div>
                 <div class="product-content">
                     <h3>V-Bucks</h3>
@@ -745,7 +887,10 @@
                 </div>
                 <div class="product-content">
                     <h3>Discounts Info</h3>
-                    <p class="price">Contact for bulk discounts</p>
+                    <p class="price">
+                        <span class="desktop-full">Contact for bulk discounts</span>
+                        <span class="mobile-short">Bulk discounts</span>
+                    </p>
                     <button onclick="contactWhatsApp('Discounts')">Contact via WhatsApp</button>
                 </div>
             </div>
@@ -784,6 +929,41 @@
     </footer>
 
     <script>
+        // Funciones para el selector de idiomas
+        function toggleLanguageDropdown() {
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function changeLanguage(lang) {
+            // Cierra el dropdown
+            document.getElementById('languageDropdown').classList.remove('active');
+            
+            // Cambia el idioma usando Google Translate
+            const googleTranslateElement = document.querySelector('.goog-te-combo');
+            if (googleTranslateElement) {
+                googleTranslateElement.value = lang;
+                googleTranslateElement.dispatchEvent(new Event('change'));
+            }
+        }
+
+        // Cierra el dropdown si se hace clic fuera de él
+        document.addEventListener('click', function(event) {
+            const languageSelector = document.querySelector('.language-selector');
+            if (!languageSelector.contains(event.target)) {
+                document.getElementById('languageDropdown').classList.remove('active');
+            }
+        });
+
+        // Inicializa Google Translate
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,es,fr,de,it,pt',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+
         // Función para mostrar secciones
         function showSection(sectionId) {
             // Ocultar todas las secciones
@@ -959,5 +1139,6 @@
             alert('Thank you for your review!');
         });
     </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
