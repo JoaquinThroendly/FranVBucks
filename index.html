@@ -27,7 +27,7 @@
         }
         header {
             background: linear-gradient(135deg, #222, #000);
-            background-image: url(img/header/gbo-WyXuSQMDt1c-unsplash.jpg);
+            background-image: url('img/header/gbo-WyXuSQMDt1c-unsplash.jpg');
             background-size: cover;
             background-position: center;
             padding: 1.5em 1em;
@@ -296,7 +296,7 @@
             font-size: 0.9em;
         }
         
-        /* CORREGIDO: Grid de productos mejorado para móviles */
+        /* Grid de productos mejorado para móviles */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -331,6 +331,10 @@
             border-radius: 6px;
             box-shadow: 0 0 8px #00ffff;
             margin-bottom: 0.5em;
+            background: linear-gradient(135deg, #333, #222);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .product img {
             width: 100%;
@@ -338,8 +342,13 @@
             object-fit: cover;
             display: block;
         }
+        .fallback-image {
+            width: 50px;
+            height: 50px;
+            opacity: 0.7;
+        }
         
-        /* CORREGIDO: Textos responsivos para móviles */
+        /* Textos responsivos para móviles */
         .product h3 {
             font-size: clamp(0.75em, 3vw, 0.9em);
             margin: 0.3em 0;
@@ -425,66 +434,6 @@
             text-shadow: 0 0 5px #ffff00;
         }
 
-        /* Sección de comentarios más compacta */
-        .comments-section {
-            margin-top: 1.5em;
-            padding-top: 1em;
-            border-top: 1px solid #00ffff;
-        }
-        .comments-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 0.8em;
-            margin-top: 1em;
-        }
-        .comment {
-            background: linear-gradient(135deg, #111, #000);
-            padding: 0.6em;
-            border-radius: 6px;
-            box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
-            border: 1px solid #ffffff;
-        }
-        .comment h4 {
-            margin: 0.3em 0;
-            font-size: 0.9em;
-        }
-        .comment p {
-            margin: 0.3em 0;
-            font-size: 0.85em;
-            line-height: 1.3;
-        }
-        .comment small {
-            font-size: 0.75em;
-        }
-        .comment-form {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6em;
-            margin-bottom: 1.2em;
-        }
-        .comment-form input, .comment-form textarea {
-            padding: 0.4em;
-            border: 1px solid #00ccff;
-            border-radius: 4px;
-            background: #222;
-            color: #fff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.9em;
-        }
-        .rating {
-            display: flex;
-            gap: 0.2em;
-            align-items: center;
-        }
-        .star {
-            font-size: 1.1em;
-            color: #ddd;
-            cursor: pointer;
-        }
-        .star.selected {
-            color: #ffd700;
-        }
-
         /* Media Queries mejoradas para móviles */
         @media (max-width: 768px) {
             nav {
@@ -522,7 +471,6 @@
                 font-size: 1.2em;
             }
             
-            /* Textos más pequeños en móviles */
             .product h3 {
                 font-size: clamp(0.7em, 2.8vw, 0.8em);
                 min-height: 3em;
@@ -553,7 +501,6 @@
                 grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
             }
             
-            /* Ajustes extremos para pantallas muy pequeñas */
             .product h3 {
                 font-size: 0.65em;
                 min-height: 3.2em;
@@ -610,6 +557,18 @@
                 display: block;
             }
         }
+
+        /* Estilos para imágenes de fallback */
+        .image-placeholder {
+            background: linear-gradient(135deg, #00ccff, #0099cc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+            text-align: center;
+            padding: 0.5em;
+        }
     </style>
 </head>
 <body>
@@ -627,7 +586,7 @@
     </div>
 
     <header>
-        <img src="img/logo/logo.png" alt="Store Logo">
+        <img src="img/logo/logo.png" alt="Store Logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iNjAiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xNV8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzE1XzEiIHgxPSIwIiB5MT0iMCIgeDI9IjEyMCIgeTI9IjEyMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBDQ0ZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOTlDQyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjYwIiB5PSI2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCI+RlJBTiBWLUJVQ0tTPC90ZXh0Pgo8L3N2Zz4K'">
         <h1>Fran V-Bucks</h1>
     </header>
     <nav>
@@ -653,10 +612,10 @@
     <!-- Home Section -->
     <section id="home" class="section">
         <div class="carousel">
-            <img src="img/carrousel/wp11667091.png" class="active" alt="Carousel Image 1">
-            <img src="img/carrousel/wp13492202.png" alt="Carousel Image 2">
-            <img src="img/carrousel/wp14234288.png" alt="Carousel Image 3">
-            <img src="img/carrousel/2020-11-02-image-23.webp" alt="Carousel Image 4">
+            <img src="img/carrousel/wp11667091.png" class="active" alt="Carousel Image 1" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">Carousel Image 1<br>Fortnite Background</div>'">
+            <img src="img/carrousel/wp13492202.png" alt="Carousel Image 2" onerror="this.style.display='none'">
+            <img src="img/carrousel/wp14234288.png" alt="Carousel Image 3" onerror="this.style.display='none'">
+            <img src="img/carrousel/2020-11-02-image-23.webp" alt="Carousel Image 4" onerror="this.style.display='none'">
         </div>
         <div class="presentation">
             <h2>Welcome to Fran V-Bucks</h2>
@@ -729,32 +688,32 @@
                 
                 <div class="categories-grid">
                     <div class="category-card" onclick="showProductPage(1)">
-                        <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew">
+                        <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzIpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfMiIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBDQ0ZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOTlDQyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+Q1JFVzwvdGV4dD4KPC9zdmc+Cg=='">
                         <h4>Fortnite Crew</h4>
                         <p>Monthly Subscriptions</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(2)">
-                        <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics">
+                        <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzMpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfMyIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRjYwMEZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0NDMDBGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+U0tJTlM8L3RleHQ+Cjwvc3ZnPgo='">
                         <h4>Cosmetics via Gift</h4>
                         <p>Skins & Items</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(3)">
-                        <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass">
+                        <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzQpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfNCIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBGRjAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwQ0MwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+R0FNRVBBU1M8L3RleHQ+Cjwvc3ZnPgo='">
                         <h4>Game Pass Ultimate</h4>
                         <p>Xbox Subscription</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(4)">
-                        <img src="img/products/sello-exclusivo-17012788.webp" alt="Exclusive Packs">
+                        <img src="img/products/sello-exclusivo-17012788.webp" alt="Exclusive Packs" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzUpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfNSIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRkZDNjAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGMEEwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+UEFDS1M8L3RleHQ+Cjwvc3ZnPgo='">
                         <h4>Exclusive Offers</h4>
                         <p>Special Bundles</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(5)">
-                        <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks">
+                        <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzYpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfNiIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjOTkwMEZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzY2MDBGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+Vi1CVUNLUzwvdGV4dD4KPC9zdmc+Cg=='">
                         <h4>V-Bucks</h4>
                         <p>In-Game Currency</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(6)">
-                        <img src="img/products/discounts-grunge-stamp-in-english-language.jpg" alt="Discounts">
+                        <img src="img/products/discounts-grunge-stamp-in-english-language.jpg" alt="Discounts" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzcpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfNyIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRkZGRjAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGRkYwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+RElTQ09VTlRTPC90ZXh0Pgo8L3N2Zz4K'">
                         <h4>Discounts</h4>
                         <p>Bulk Purchases</p>
                     </div>
@@ -766,7 +725,7 @@
         <div id="product-page-1" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew">
+                    <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">Fortnite Crew<br>Monthly Subscription</div>'">
                 </div>
                 <div class="product-content">
                     <h3>Fortnite Crew</h3>
@@ -784,7 +743,7 @@
         <div id="product-page-2" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics via Gift">
+                    <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics via Gift" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">Cosmetics<br>Gift System</div>'">
                 </div>
                 <div class="product-content">
                     <h3>Cosmetics via Gift</h3>
@@ -800,7 +759,7 @@
         <div id="product-page-3" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass Ultimate">
+                    <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass Ultimate" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">Game Pass<br>Ultimate</div>'">
                 </div>
                 <div class="product-content">
                     <h3>Game Pass Ultimate</h3>
@@ -866,7 +825,7 @@
         <div id="product-page-5" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks">
+                    <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">V-Bucks<br>In-Game Currency</div>'">
                 </div>
                 <div class="product-content">
                     <h3>V-Bucks</h3>
@@ -929,6 +888,25 @@
     </footer>
 
     <script>
+        // Sistema de fallback para imágenes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar carga de imágenes después de 3 segundos
+            setTimeout(function() {
+                const images = document.querySelectorAll('img');
+                images.forEach(img => {
+                    if (!img.complete || img.naturalHeight === 0) {
+                        console.log('Image failed to load:', img.src);
+                        // Si es una imagen de producto, mostrar placeholder
+                        if (img.closest('.product-image-container')) {
+                            const container = img.closest('.product-image-container');
+                            const altText = img.alt || 'Product Image';
+                            container.innerHTML = `<div class="image-placeholder">${altText}</div>`;
+                        }
+                    }
+                });
+            }, 3000);
+        });
+
         // Funciones para el selector de idiomas
         function toggleLanguageDropdown() {
             const dropdown = document.getElementById('languageDropdown');
@@ -936,10 +914,7 @@
         }
 
         function changeLanguage(lang) {
-            // Cierra el dropdown
             document.getElementById('languageDropdown').classList.remove('active');
-            
-            // Cambia el idioma usando Google Translate
             const googleTranslateElement = document.querySelector('.goog-te-combo');
             if (googleTranslateElement) {
                 googleTranslateElement.value = lang;
@@ -947,7 +922,6 @@
             }
         }
 
-        // Cierra el dropdown si se hace clic fuera de él
         document.addEventListener('click', function(event) {
             const languageSelector = document.querySelector('.language-selector');
             if (!languageSelector.contains(event.target)) {
@@ -955,7 +929,6 @@
             }
         });
 
-        // Inicializa Google Translate
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
                 pageLanguage: 'en',
@@ -966,19 +939,16 @@
 
         // Función para mostrar secciones
         function showSection(sectionId) {
-            // Ocultar todas las secciones
             const sections = document.querySelectorAll('.section');
             sections.forEach(section => {
                 section.classList.add('hidden');
             });
             
-            // Mostrar la sección seleccionada
             const targetSection = document.getElementById(sectionId);
             if (targetSection) {
                 targetSection.classList.remove('hidden');
             }
             
-            // Si es la sección de productos, cerrar la ventana de productos
             if (sectionId !== 'products') {
                 document.getElementById('productsWindow').classList.remove('active');
             }
@@ -989,7 +959,6 @@
             const productsWindow = document.getElementById('productsWindow');
             productsWindow.classList.toggle('active');
             
-            // Ocultar todas las páginas de productos cuando se abre la ventana
             if (productsWindow.classList.contains('active')) {
                 const productPages = document.querySelectorAll('[id^="product-page-"]');
                 productPages.forEach(page => {
@@ -1000,25 +969,22 @@
 
         // Función para mostrar páginas de productos
         function showProductPage(pageNumber) {
-            // Ocultar todas las páginas de productos
             const productPages = document.querySelectorAll('[id^="product-page-"]');
             productPages.forEach(page => {
                 page.classList.add('hidden');
             });
             
-            // Mostrar la página seleccionada
             const targetPage = document.getElementById(`product-page-${pageNumber}`);
             if (targetPage) {
                 targetPage.classList.remove('hidden');
             }
             
-            // Cerrar la ventana de productos
             document.getElementById('productsWindow').classList.remove('active');
         }
 
         // Función para contacto por WhatsApp
         function contactWhatsApp(productName) {
-            const phoneNumber = "1234567890"; // Reemplaza con tu número de WhatsApp
+            const phoneNumber = "1234567890";
             const message = `Hello! I'm interested in the product: ${productName}`;
             const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
@@ -1034,7 +1000,6 @@
             slides[currentSlide].classList.add('active');
         }
         
-        // Cambiar slide cada 3 segundos
         setInterval(nextSlide, 3000);
 
         // Contador de visitas
@@ -1069,7 +1034,6 @@
                     'BRL': 'R$'
                 };
                 
-                // Actualizar el texto manteniendo la estructura original
                 const originalText = priceElement.textContent;
                 const priceIndex = originalText.indexOf(':');
                 if (priceIndex !== -1) {
@@ -1090,7 +1054,6 @@
                 selectedRating = parseInt(this.getAttribute('data-value'));
                 document.getElementById('rating-value').value = selectedRating;
                 
-                // Actualizar visualización de estrellas
                 stars.forEach(s => {
                     if (parseInt(s.getAttribute('data-value')) <= selectedRating) {
                         s.classList.add('selected');
@@ -1114,7 +1077,6 @@
                 return;
             }
             
-            // Crear nuevo comentario
             const newComment = document.createElement('div');
             newComment.className = 'comment';
             
@@ -1127,10 +1089,8 @@
                 <small>Date: ${currentDate} | ${starsHtml}</small>
             `;
             
-            // Agregar al principio de la lista de comentarios
             document.getElementById('comments-container').prepend(newComment);
             
-            // Reiniciar formulario
             this.reset();
             stars.forEach(s => s.classList.remove('selected'));
             selectedRating = 0;
