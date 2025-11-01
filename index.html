@@ -27,7 +27,7 @@
         }
         header {
             background: linear-gradient(135deg, #222, #000);
-            background-image: url('img/header/gbo-WyXuSQMDt1c-unsplash.jpg');
+            background-image: url(img/header/gbo-WyXuSQMDt1c-unsplash.jpg);
             background-size: cover;
             background-position: center;
             padding: 1.5em 1em;
@@ -174,27 +174,6 @@
             text-align: center;
             margin: 1.5em 0;
         }
-        .social-media {
-            text-align: center;
-            margin: 1.5em 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.8em;
-        }
-        .social-media h3 {
-            margin: 0;
-        }
-        .social-media a {
-            color: #fff;
-            text-decoration: none;
-            font-size: clamp(0.9em, 3vw, 1.1em);
-            transition: all 0.3s;
-            text-shadow: 0 0 5px #00ccff;
-        }
-        .social-media a:hover {
-            text-shadow: 0 0 15px #00ccff;
-        }
         
         /* Ventana expandible de productos */
         .products-expandable {
@@ -296,7 +275,7 @@
             font-size: 0.9em;
         }
         
-        /* Grid de productos mejorado para móviles */
+        /* Grid de productos mejorado */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -318,7 +297,7 @@
             width: 100%;
             max-width: 160px;
             box-sizing: border-box;
-            min-height: 280px;
+            min-height: 260px;
         }
         .product:hover {
             transform: translateY(-3px) scale(1.03);
@@ -331,10 +310,6 @@
             border-radius: 6px;
             box-shadow: 0 0 8px #00ffff;
             margin-bottom: 0.5em;
-            background: linear-gradient(135deg, #333, #222);
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
         .product img {
             width: 100%;
@@ -342,28 +317,23 @@
             object-fit: cover;
             display: block;
         }
-        .fallback-image {
-            width: 50px;
-            height: 50px;
-            opacity: 0.7;
-        }
         
-        /* Textos responsivos para móviles */
+        /* Textos optimizados para productos */
         .product h3 {
-            font-size: clamp(0.75em, 3vw, 0.9em);
+            font-size: clamp(0.7em, 2.8vw, 0.85em);
             margin: 0.3em 0;
             min-height: 2.8em;
             display: flex;
             align-items: center;
             justify-content: center;
-            line-height: 1.3;
+            line-height: 1.2;
             word-wrap: break-word;
             overflow-wrap: break-word;
             hyphens: auto;
             padding: 0 0.2em;
         }
         .price {
-            font-size: clamp(0.65em, 2.5vw, 0.75em);
+            font-size: clamp(0.6em, 2.2vw, 0.7em);
             margin: 0.3em 0;
             text-shadow: 0 0 5px #00ccff;
             line-height: 1.2;
@@ -382,6 +352,7 @@
             border-radius: 4px;
             box-shadow: 0 0 5px #00ccff;
             font-size: clamp(0.8em, 2.5vw, 0.9em);
+            width: 200px;
         }
         button {
             background: linear-gradient(135deg, #25D366, #128C7E);
@@ -393,11 +364,11 @@
             box-shadow: 0 0 10px #00ffff;
             transition: all 0.3s;
             text-shadow: 0 0 5px #ffffff;
-            font-size: clamp(0.65em, 2.5vw, 0.75em);
+            font-size: clamp(0.6em, 2.2vw, 0.7em);
             margin-top: auto;
             width: 100%;
             box-sizing: border-box;
-            min-height: 36px;
+            min-height: 32px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -409,19 +380,152 @@
         .hidden {
             display: none;
         }
-        .payments, .contact {
-            text-align: center;
+        
+        /* WhatsApp flotante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
         }
-        .payments ul {
-            list-style: none;
-            padding: 0;
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Sección de comentarios más compacta */
+        .comments-section {
+            margin-top: 1em;
+            padding-top: 1em;
+            border-top: 1px solid #00ffff;
+        }
+        .comments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.8em;
+            margin-top: 1em;
+        }
+        .comment {
+            background: linear-gradient(135deg, #111, #000);
+            padding: 0.6em;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            border: 1px solid #ffffff;
+        }
+        .comment h4 {
+            margin: 0.2em 0;
+            font-size: 0.85em;
+        }
+        .comment p {
+            margin: 0.2em 0;
+            font-size: 0.8em;
+            line-height: 1.2;
+        }
+        .comment small {
+            font-size: 0.7em;
+            opacity: 0.8;
+        }
+        .comment-form {
             display: flex;
             flex-direction: column;
+            gap: 0.5em;
+            margin-bottom: 1em;
+        }
+        .comment-form input, .comment-form textarea {
+            padding: 0.4em;
+            border: 1px solid #00ccff;
+            border-radius: 4px;
+            background: #222;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85em;
+        }
+        .rating {
+            display: flex;
+            gap: 0.2em;
+            align-items: center;
+            font-size: 0.9em;
+        }
+        .star {
+            font-size: 1em;
+            color: #ddd;
+            cursor: pointer;
+        }
+        .star.selected {
+            color: #ffd700;
+        }
+        
+        /* Redes sociales en contacto */
+        .social-media {
+            text-align: center;
+            margin: 1.5em 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             gap: 0.8em;
         }
-        .payments li {
-            text-shadow: 0 0 5px #00ff00;
+        .social-media h3 {
+            margin: 0;
         }
+        .social-media a {
+            color: #fff;
+            text-decoration: none;
+            font-size: clamp(0.9em, 3vw, 1.1em);
+            transition: all 0.3s;
+            text-shadow: 0 0 5px #00ccff;
+        }
+        .social-media a:hover {
+            text-shadow: 0 0 15px #00ccff;
+        }
+        
+        /* Métodos de pago latinoamericanos */
+        .payments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1em;
+            margin-top: 1em;
+        }
+        .payment-method {
+            background: linear-gradient(135deg, #000, #111);
+            padding: 1em;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            border: 1px solid #ffffff;
+            transition: all 0.3s;
+        }
+        .payment-method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px #00ccff;
+        }
+        .payment-method img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-bottom: 0.5em;
+        }
+        
         footer {
             background: linear-gradient(135deg, #222, #000);
             padding: 1.5em 1em;
@@ -434,16 +538,10 @@
             text-shadow: 0 0 5px #ffff00;
         }
 
-        /* Media Queries mejoradas para móviles */
+        /* Media Queries mejoradas */
         @media (max-width: 768px) {
             nav {
                 flex-direction: column;
-            }
-            .social-media {
-                flex-direction: column;
-            }
-            .payments ul {
-                align-items: center;
             }
             .products-grid {
                 grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -451,7 +549,7 @@
             }
             .product {
                 max-width: 140px;
-                min-height: 260px;
+                min-height: 240px;
                 padding: 0.6em;
             }
             .categories-grid {
@@ -470,18 +568,13 @@
                 height: 40px;
                 font-size: 1.2em;
             }
-            
-            .product h3 {
-                font-size: clamp(0.7em, 2.8vw, 0.8em);
-                min-height: 3em;
+            .whatsapp-btn {
+                font-size: 0.8em;
+                padding: 10px 16px;
             }
-            .price {
-                font-size: clamp(0.6em, 2.2vw, 0.7em);
-            }
-            button {
-                font-size: clamp(0.6em, 2.2vw, 0.7em);
-                padding: 0.5em 0.6em;
-                min-height: 32px;
+            .payment-method img {
+                width: 40px;
+                height: 40px;
             }
         }
         @media (max-width: 480px) {
@@ -494,23 +587,18 @@
             }
             .product {
                 max-width: 120px;
-                min-height: 240px;
+                min-height: 220px;
                 padding: 0.5em;
             }
             .categories-grid {
                 grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
             }
-            
-            .product h3 {
-                font-size: 0.65em;
-                min-height: 3.2em;
+            .whatsapp-btn {
+                font-size: 0.7em;
+                padding: 8px 12px;
             }
-            .price {
-                font-size: 0.6em;
-            }
-            button {
-                font-size: 0.6em;
-                min-height: 30px;
+            .payment-method {
+                padding: 0.8em;
             }
         }
         
@@ -520,6 +608,13 @@
             }
             .product {
                 max-width: 100%;
+            }
+            .whatsapp-btn span {
+                display: none;
+            }
+            .whatsapp-btn {
+                padding: 12px;
+                border-radius: 50%;
             }
         }
         
@@ -532,7 +627,7 @@
         }
         .multi-price .price {
             margin: 0;
-            font-size: clamp(0.6em, 2vw, 0.7em);
+            font-size: clamp(0.55em, 1.8vw, 0.65em);
         }
         
         /* Asegurar que no haya superposición */
@@ -542,32 +637,6 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 0.3em;
-        }
-        
-        /* Textos abreviados para móviles */
-        .mobile-short {
-            display: none;
-        }
-        
-        @media (max-width: 480px) {
-            .desktop-full {
-                display: none;
-            }
-            .mobile-short {
-                display: block;
-            }
-        }
-
-        /* Estilos para imágenes de fallback */
-        .image-placeholder {
-            background: linear-gradient(135deg, #00ccff, #0099cc);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 0.8em;
-            text-align: center;
-            padding: 0.5em;
         }
     </style>
 </head>
@@ -585,8 +654,15 @@
         </div>
     </div>
 
+    <!-- Botón de WhatsApp flotante -->
+    <div class="whatsapp-float">
+        <button class="whatsapp-btn" onclick="contactWhatsApp('General Inquiry')">
+            <span>💬 Hi dude! Need help?</span>
+        </button>
+    </div>
+
     <header>
-        <img src="img/logo/logo.png" alt="Store Logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iNjAiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xNV8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzE1XzEiIHgxPSIwIiB5MT0iMCIgeDI9IjEyMCIgeTI9IjEyMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBDQ0ZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOTlDQyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjYwIiB5PSI2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCI+RlJBTiBWLUJVQ0tTPC90ZXh0Pgo8L3N2Zz4K'">
+        <img src="img/logo/logo.png" alt="Store Logo">
         <h1>Fran V-Bucks</h1>
     </header>
     <nav>
@@ -602,41 +678,40 @@
     <div class="currency-selector">
         <label for="currency">Select Currency:</label>
         <select id="currency">
-            <option value="USD">USD</option>
-            <option value="EUR">EUR</option>
-            <option value="ARS">ARS</option>
-            <option value="BRL">BRL</option>
+            <option value="USD">USD - US Dollar</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="MXN">MXN - Mexican Peso</option>
+            <option value="ARS">ARS - Argentine Peso</option>
+            <option value="BRL">BRL - Brazilian Real</option>
+            <option value="CLP">CLP - Chilean Peso</option>
+            <option value="COP">COP - Colombian Peso</option>
+            <option value="PEN">PEN - Peruvian Sol</option>
+            <option value="UYU">UYU - Uruguayan Peso</option>
         </select>
     </div>
 
     <!-- Home Section -->
     <section id="home" class="section">
         <div class="carousel">
-            <img src="img/carrousel/wp11667091.png" class="active" alt="Carousel Image 1" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">Carousel Image 1<br>Fortnite Background</div>'">
-            <img src="img/carrousel/wp13492202.png" alt="Carousel Image 2" onerror="this.style.display='none'">
-            <img src="img/carrousel/wp14234288.png" alt="Carousel Image 3" onerror="this.style.display='none'">
-            <img src="img/carrousel/2020-11-02-image-23.webp" alt="Carousel Image 4" onerror="this.style.display='none'">
+            <img src="img/carrousel/wp11667091.png" class="active" alt="Carousel Image 1">
+            <img src="img/carrousel/wp13492202.png" alt="Carousel Image 2">
+            <img src="img/carrousel/wp14234288.png" alt="Carousel Image 3">
+            <img src="img/carrousel/2020-11-02-image-23.webp" alt="Carousel Image 4">
         </div>
         <div class="presentation">
             <h2>Welcome to Fran V-Bucks</h2>
             <p>We offer the best service so you can get everything you want from the Fortnite Item Shop. V-Bucks, Skins, Cosmetics, Battle Pass, Promotional Packs, and discounts on bulk purchases. Follow us on social media and ask us anything. Battle Royale!</p>
         </div>
-        <div class="social-media">
-            <h3>Follow Us</h3>
-            <a href="https://instagram.com/yourusername">Instagram</a>
-            <a href="https://facebook.com/yourusername">Facebook</a>
-            <a href="https://twitter.com/yourusername">Twitter</a>
-        </div>
 
-        <!-- Nueva Sección de Comentarios de Usuarios -->
+        <!-- Sección de comentarios más compacta -->
         <div class="comments-section">
-            <h2>User Experiences - Real Reviews</h2>
-            <p>Read what our customers say to see that it's genuine. Leave your own review below!</p>
+            <h2>User Reviews</h2>
+            <p>See what our customers say. Leave your review below!</p>
             
             <!-- Formulario para dejar comentarios -->
             <form class="comment-form" id="comment-form">
                 <input type="text" name="name" placeholder="Your name" required>
-                <textarea name="comment" placeholder="Share your experience..." rows="3" required></textarea>
+                <textarea name="comment" placeholder="Share your experience..." rows="2" required></textarea>
                 <div class="rating">
                     <span>Rating:</span>
                     <span class="star" data-value="1">★</span>
@@ -653,18 +728,18 @@
             <div class="comments-grid" id="comments-container">
                 <div class="comment">
                     <h4>Carlos M.</h4>
-                    <p>Amazing service! Got my V-Bucks instantly. Highly recommend for Fortnite fans.</p>
-                    <small>Date: 15/10/2023 | ★★★★★</small>
+                    <p>Amazing service! Got my V-Bucks instantly.</p>
+                    <small>15/10/2023 | ★★★★★</small>
                 </div>
                 <div class="comment">
                     <h4>Ana L.</h4>
-                    <p>Fast delivery and great prices. The skins arrived quickly on my account.</p>
-                    <small>Date: 20/10/2023 | ★★★★☆</small>
+                    <p>Fast delivery and great prices.</p>
+                    <small>20/10/2023 | ★★★★☆</small>
                 </div>
                 <div class="comment">
                     <h4>Jorge P.</h4>
-                    <p>Real deal! No scams, everything as promised. Will buy again.</p>
-                    <small>Date: 25/10/2023 | ★★★★★</small>
+                    <p>Real deal! Everything as promised.</p>
+                    <small>25/10/2023 | ★★★★★</small>
                 </div>
             </div>
         </div>
@@ -688,54 +763,54 @@
                 
                 <div class="categories-grid">
                     <div class="category-card" onclick="showProductPage(1)">
-                        <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzIpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfMiIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBDQ0ZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOTlDQyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+Q1JFVzwvdGV4dD4KPC9zdmc+Cg=='">
+                        <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew">
                         <h4>Fortnite Crew</h4>
-                        <p>Monthly Subscriptions</p>
+                        <p>Monthly Subs</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(2)">
-                        <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzMpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfMyIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRjYwMEZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0NDMDBGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+U0tJTlM8L3RleHQ+Cjwvc3ZnPgo='">
-                        <h4>Cosmetics via Gift</h4>
+                        <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics">
+                        <h4>Cosmetics Gift</h4>
                         <p>Skins & Items</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(3)">
-                        <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzQpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfNCIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBGRjAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwQ0MwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+R0FNRVBBU1M8L3RleHQ+Cjwvc3ZnPgo='">
-                        <h4>Game Pass Ultimate</h4>
-                        <p>Xbox Subscription</p>
+                        <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass">
+                        <h4>Game Pass</h4>
+                        <p>Xbox Sub</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(4)">
-                        <img src="img/products/sello-exclusivo-17012788.webp" alt="Exclusive Packs" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzUpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfNSIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRkZDNjAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGMEEwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+UEFDS1M8L3RleHQ+Cjwvc3ZnPgo='">
-                        <h4>Exclusive Offers</h4>
+                        <img src="img/products/sello-exclusivo-17012788.webp" alt="Exclusive Packs">
+                        <h4>Exclusive Packs</h4>
                         <p>Special Bundles</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(5)">
-                        <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzYpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfNiIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjOTkwMEZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzY2MDBGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+Vi1CVUNLUzwvdGV4dD4KPC9zdmc+Cg=='">
+                        <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks">
                         <h4>V-Bucks</h4>
-                        <p>In-Game Currency</p>
+                        <p>Game Currency</p>
                     </div>
                     <div class="category-card" onclick="showProductPage(6)">
-                        <img src="img/products/discounts-grunge-stamp-in-english-language.jpg" alt="Discounts" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzE1XzcpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMTVfNyIgeDE9IjAiIHkxPSIwIiB4Mj0iODAiIHkyPSI4MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRkZGRjAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGRkYwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+RElTQ09VTlRTPC90ZXh0Pgo8L3N2Zz4K'">
+                        <img src="img/products/discounts-grunge-stamp-in-english-language.jpg" alt="Discounts">
                         <h4>Discounts</h4>
-                        <p>Bulk Purchases</p>
+                        <p>Bulk Deals</p>
                     </div>
                 </div>
             </div>
         </div>
         
-        <!-- Páginas de productos (ocultas inicialmente) -->
+        <!-- Páginas de productos -->
         <div id="product-page-1" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">Fortnite Crew<br>Monthly Subscription</div>'">
+                    <img src="img/products/fortnite-crew-1920x1080-26707a60b0b6.jpg" alt="Fortnite Crew">
                 </div>
                 <div class="product-content">
                     <h3>Fortnite Crew</h3>
                     <div class="multi-price">
-                        <p class="price" data-price="15">3M: $15 USD</p>
-                        <p class="price" data-price="18">4M: $18 USD</p>
-                        <p class="price" data-price="20">5M: $20 USD</p>
-                        <p class="price" data-price="23">6M: $23 USD</p>
+                        <p class="price" data-price="15">3 Months: $15</p>
+                        <p class="price" data-price="18">4 Months: $18</p>
+                        <p class="price" data-price="20">5 Months: $20</p>
+                        <p class="price" data-price="23">6 Months: $23</p>
                     </div>
-                    <button onclick="contactWhatsApp('Fortnite Crew')">Contact via WhatsApp</button>
+                    <button onclick="contactWhatsApp('Fortnite Crew')">Contact WhatsApp</button>
                 </div>
             </div>
         </div>
@@ -743,15 +818,12 @@
         <div id="product-page-2" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics via Gift" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">Cosmetics<br>Gift System</div>'">
+                    <img src="img/products/Fortnite_blog_gifting-coming-to-battle-royale_BR06_News_Featured_Gifting-1920x1080-57a0e0e15467c65cac208679c6b5b558a8e6b626.jpg" alt="Cosmetics via Gift">
                 </div>
                 <div class="product-content">
-                    <h3>Cosmetics via Gift</h3>
-                    <p class="price" data-price="0.70">
-                        <span class="desktop-full">from 100 V-Bucks: $0.70 USD</span>
-                        <span class="mobile-short">100 V-Bucks: $0.70</span>
-                    </p>
-                    <button onclick="contactWhatsApp('Cosmetics via Gift')">Contact via WhatsApp</button>
+                    <h3>Cosmetics Gift</h3>
+                    <p class="price" data-price="0.70">From 100 V-Bucks: $0.70</p>
+                    <button onclick="contactWhatsApp('Cosmetics via Gift')">Contact WhatsApp</button>
                 </div>
             </div>
         </div>
@@ -759,12 +831,12 @@
         <div id="product-page-3" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass Ultimate" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">Game Pass<br>Ultimate</div>'">
+                    <img src="img/products/9b4542b3-5163-4d00-8e41-6d3a5bcf3073.jpg" alt="Game Pass Ultimate">
                 </div>
                 <div class="product-content">
-                    <h3>Game Pass Ultimate</h3>
-                    <p class="price" data-price="16.50">Price: $16.50 USD</p>
-                    <button onclick="contactWhatsApp('Game Pass Ultimate')">Contact via WhatsApp</button>
+                    <h3>Game Pass</h3>
+                    <p class="price" data-price="16.50">Price: $16.50</p>
+                    <button onclick="contactWhatsApp('Game Pass Ultimate')">Contact WhatsApp</button>
                 </div>
             </div>
         </div>
@@ -776,8 +848,8 @@
                 </div>
                 <div class="product-content">
                     <h3>Simple Pack</h3>
-                    <p class="price" data-price="22">Price: $22 USD</p>
-                    <button onclick="contactWhatsApp('Simple Pack')">Contact via WhatsApp</button>
+                    <p class="price" data-price="22">Price: $22</p>
+                    <button onclick="contactWhatsApp('Simple Pack')">Contact WhatsApp</button>
                 </div>
             </div>
             <div class="product">
@@ -786,8 +858,8 @@
                 </div>
                 <div class="product-content">
                     <h3>Exclusive Pack</h3>
-                    <p class="price" data-price="22">Price: $22 USD</p>
-                    <button onclick="contactWhatsApp('Exclusive Pack')">Contact via WhatsApp</button>
+                    <p class="price" data-price="22">Price: $22</p>
+                    <button onclick="contactWhatsApp('Exclusive Pack')">Contact WhatsApp</button>
                 </div>
             </div>
             <div class="product">
@@ -796,8 +868,8 @@
                 </div>
                 <div class="product-content">
                     <h3>Pro Pack</h3>
-                    <p class="price" data-price="33">Price: $33 USD</p>
-                    <button onclick="contactWhatsApp('Pro Pack')">Contact via WhatsApp</button>
+                    <p class="price" data-price="33">Price: $33</p>
+                    <button onclick="contactWhatsApp('Pro Pack')">Contact WhatsApp</button>
                 </div>
             </div>
             <div class="product">
@@ -806,8 +878,8 @@
                 </div>
                 <div class="product-content">
                     <h3>Super Pack</h3>
-                    <p class="price" data-price="50">Price: $50 USD</p>
-                    <button onclick="contactWhatsApp('Super Pack')">Contact via WhatsApp</button>
+                    <p class="price" data-price="50">Price: $50</p>
+                    <button onclick="contactWhatsApp('Super Pack')">Contact WhatsApp</button>
                 </div>
             </div>
             <div class="product">
@@ -816,8 +888,8 @@
                 </div>
                 <div class="product-content">
                     <h3>Mega Pack</h3>
-                    <p class="price" data-price="80">Price: $80 USD</p>
-                    <button onclick="contactWhatsApp('Mega Pack')">Contact via WhatsApp</button>
+                    <p class="price" data-price="80">Price: $80</p>
+                    <button onclick="contactWhatsApp('Mega Pack')">Contact WhatsApp</button>
                 </div>
             </div>
         </div>
@@ -825,16 +897,16 @@
         <div id="product-page-5" class="products-grid hidden">
             <div class="product">
                 <div class="product-image-container">
-                    <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks" onerror="this.parentElement.innerHTML = '<div class=\"image-placeholder\">V-Bucks<br>In-Game Currency</div>'">
+                    <img src="img/products/fortnite-vbucks-1200x1200-1200x1200-8050abc986bf.png" alt="V-Bucks">
                 </div>
                 <div class="product-content">
                     <h3>V-Bucks</h3>
                     <div class="multi-price">
-                        <p class="price" data-price="12">3100V: $12 USD</p>
-                        <p class="price" data-price="27">5000V: $27 USD</p>
-                        <p class="price" data-price="60">13500V: $60 USD</p>
+                        <p class="price" data-price="12">3100V: $12</p>
+                        <p class="price" data-price="27">5000V: $27</p>
+                        <p class="price" data-price="60">13500V: $60</p>
                     </div>
-                    <button onclick="contactWhatsApp('V-Bucks')">Contact via WhatsApp</button>
+                    <button onclick="contactWhatsApp('V-Bucks')">Contact WhatsApp</button>
                 </div>
             </div>
         </div>
@@ -845,12 +917,9 @@
                     <img src="https://via.placeholder.com/300x300/ffcc00/000000?text=Discounts" alt="Discounts">
                 </div>
                 <div class="product-content">
-                    <h3>Discounts Info</h3>
-                    <p class="price">
-                        <span class="desktop-full">Contact for bulk discounts</span>
-                        <span class="mobile-short">Bulk discounts</span>
-                    </p>
-                    <button onclick="contactWhatsApp('Discounts')">Contact via WhatsApp</button>
+                    <h3>Bulk Discounts</h3>
+                    <p class="price">Contact for bulk deals</p>
+                    <button onclick="contactWhatsApp('Discounts')">Contact WhatsApp</button>
                 </div>
             </div>
         </div>
@@ -859,14 +928,39 @@
     <!-- Payments Section -->
     <section id="payments" class="section hidden">
         <h2>Payment Methods</h2>
-        <div class="payments">
-            <ul>
-                <li>Credit Card</li>
-                <li>Debit Card</li>
-                <li>PayPal</li>
-                <li>Bank Transfer</li>
-                <li>Cash on Delivery</li>
-            </ul>
+        <div class="payments-grid">
+            <div class="payment-method">
+                <div>💳</div>
+                <h4>Credit Card</h4>
+            </div>
+            <div class="payment-method">
+                <div>💳</div>
+                <h4>Debit Card</h4>
+            </div>
+            <div class="payment-method">
+                <div>📱</div>
+                <h4>Mercado Pago</h4>
+            </div>
+            <div class="payment-method">
+                <div>📱</div>
+                <h4>DaviPlata</h4>
+            </div>
+            <div class="payment-method">
+                <div>📱</div>
+                <h4>Nequi</h4>
+            </div>
+            <div class="payment-method">
+                <div>📱</div>
+                <h4>Yape</h4>
+            </div>
+            <div class="payment-method">
+                <div>📱</div>
+                <h4>Pago Móvil</h4>
+            </div>
+            <div class="payment-method">
+                <div>💰</div>
+                <h4>Cash App</h4>
+            </div>
         </div>
     </section>
 
@@ -874,9 +968,17 @@
     <section id="contact" class="section hidden">
         <h2>Contact Us</h2>
         <div class="contact">
-            <p>Email: info@franvbucks.com</p>
-            <p>Phone: +1 (555) 123-4567</p>
-            <p>Address: 123 Gaming Street, Fortnite City</p>
+            <p>📧 Email: info@franvbucks.com</p>
+            <p>📞 Phone: +1 (555) 123-4567</p>
+            <p>📍 Address: 123 Gaming Street, Fortnite City</p>
+        </div>
+        
+        <div class="social-media">
+            <h3>Follow Us</h3>
+            <a href="https://instagram.com/yourusername">📷 Instagram</a>
+            <a href="https://facebook.com/yourusername">👥 Facebook</a>
+            <a href="https://twitter.com/yourusername">🐦 Twitter</a>
+            <a href="https://tiktok.com/yourusername">🎵 TikTok</a>
         </div>
     </section>
 
@@ -888,24 +990,30 @@
     </footer>
 
     <script>
-        // Sistema de fallback para imágenes
-        document.addEventListener('DOMContentLoaded', function() {
-            // Verificar carga de imágenes después de 3 segundos
-            setTimeout(function() {
-                const images = document.querySelectorAll('img');
-                images.forEach(img => {
-                    if (!img.complete || img.naturalHeight === 0) {
-                        console.log('Image failed to load:', img.src);
-                        // Si es una imagen de producto, mostrar placeholder
-                        if (img.closest('.product-image-container')) {
-                            const container = img.closest('.product-image-container');
-                            const altText = img.alt || 'Product Image';
-                            container.innerHTML = `<div class="image-placeholder">${altText}</div>`;
-                        }
-                    }
-                });
-            }, 3000);
-        });
+        // Tasas de cambio actualizadas para monedas latinoamericanas
+        const exchangeRates = {
+            'USD': 1,
+            'EUR': 0.85,
+            'MXN': 17.5,
+            'ARS': 350,
+            'BRL': 5.2,
+            'CLP': 850,
+            'COP': 3900,
+            'PEN': 3.8,
+            'UYU': 39
+        };
+
+        const currencySymbols = {
+            'USD': '$',
+            'EUR': '€',
+            'MXN': '$',
+            'ARS': '$',
+            'BRL': 'R$',
+            'CLP': '$',
+            'COP': '$',
+            'PEN': 'S/',
+            'UYU': '$'
+        };
 
         // Funciones para el selector de idiomas
         function toggleLanguageDropdown() {
@@ -985,7 +1093,7 @@
         // Función para contacto por WhatsApp
         function contactWhatsApp(productName) {
             const phoneNumber = "1234567890";
-            const message = `Hello! I'm interested in the product: ${productName}`;
+            const message = `Hello! I'm interested in: ${productName}`;
             const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }
@@ -1013,34 +1121,25 @@
             document.getElementById('visit-count').textContent = 1;
         }
 
-        // Conversor de moneda
+        // Conversor de moneda mejorado
         document.getElementById('currency').addEventListener('change', function() {
             const currency = this.value;
             const prices = document.querySelectorAll('.price');
-            const exchangeRates = {
-                'USD': 1,
-                'EUR': 0.85,
-                'ARS': 350,
-                'BRL': 5.2
-            };
             
             prices.forEach(priceElement => {
                 const basePrice = parseFloat(priceElement.getAttribute('data-price'));
-                const convertedPrice = (basePrice * exchangeRates[currency]).toFixed(2);
-                const currencySymbols = {
-                    'USD': '$',
-                    'EUR': '€',
-                    'ARS': '$',
-                    'BRL': 'R$'
-                };
-                
-                const originalText = priceElement.textContent;
-                const priceIndex = originalText.indexOf(':');
-                if (priceIndex !== -1) {
-                    const prefix = originalText.substring(0, priceIndex + 1);
-                    priceElement.textContent = `${prefix} ${currencySymbols[currency]}${convertedPrice} ${currency}`;
-                } else {
-                    priceElement.textContent = `Price: ${currencySymbols[currency]}${convertedPrice} ${currency}`;
+                if (!isNaN(basePrice)) {
+                    const convertedPrice = (basePrice * exchangeRates[currency]).toFixed(2);
+                    const symbol = currencySymbols[currency];
+                    
+                    const originalText = priceElement.textContent;
+                    const priceIndex = originalText.indexOf(':');
+                    if (priceIndex !== -1) {
+                        const prefix = originalText.substring(0, priceIndex + 1);
+                        priceElement.textContent = `${prefix} ${symbol}${convertedPrice}`;
+                    } else {
+                        priceElement.textContent = `Price: ${symbol}${convertedPrice}`;
+                    }
                 }
             });
         });
@@ -1086,7 +1185,7 @@
             newComment.innerHTML = `
                 <h4>${name}</h4>
                 <p>${comment}</p>
-                <small>Date: ${currentDate} | ${starsHtml}</small>
+                <small>${currentDate} | ${starsHtml}</small>
             `;
             
             document.getElementById('comments-container').prepend(newComment);
